@@ -12,6 +12,8 @@
 #include "action.hh"
 #include "config.hh"
 #include "G4NistManager.hh"
+#include "Randomize.hh"
+#include <string>
 
 int main(int argc, char** argv)
 {
@@ -35,6 +37,10 @@ int main(int argc, char** argv)
 
     G4MTRunManager* runManager = new G4MTRunManager();
     runManager->SetNumberOfThreads(10);
+    
+    const G4int seed = (std::hash<std::string>{}(argv[5]) % 2147483646) + 1;
+    G4Random::setTheSeed(seed);
+    G4cout << "Seed: " << seed << G4endl;
 
     runManager->SetUserInitialization(new DetectorConstruction());
     runManager->SetUserInitialization(new PhysicsList());
@@ -55,9 +61,9 @@ int main(int argc, char** argv)
     UImanager->ApplyCommand("/vis/viewer/set/autoRefresh true");
     UImanager->ApplyCommand("/vis/scene/add/trajectories smooth");
     UImanager->ApplyCommand("/vis/scene/endOfEventAction accumulate");
-    */
-    ui->SessionStart();
     
+    ui->SessionStart();
+    */
     delete runManager;
     return 0;
 }

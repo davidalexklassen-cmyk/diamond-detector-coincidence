@@ -9,8 +9,8 @@ namespace cfg
 {
     //biasing
     inline G4bool bias_active = false;
-    inline G4double biasDTheta = 4 * deg; // azimuth, rot_world 0: 4*deg
-    inline G4double biasDPhi = 7 * deg; // altitude, rot_world 0: 7*deg
+    inline G4double biasDTheta[2] = {4 * deg, 4 * deg}; // azimuth, rot_world 0: 4*deg
+    inline G4double biasDPhi[2] = {7 * deg, 7 * deg}; // altitude, rot_world 0: 7*deg
 
     // Parameters to start simulation
     inline G4long nEvents = 0;
