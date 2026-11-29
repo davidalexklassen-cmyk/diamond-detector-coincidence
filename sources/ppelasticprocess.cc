@@ -8,7 +8,7 @@ PPelasticModel::PPelasticModel(G4double thetaMin_CM) : G4VEmModel("PPelastic"), 
 
 void PPelasticModel::Initialise(const G4ParticleDefinition*, const G4DataVector&)
 {
-    if (!fxs) fxs = std::make_unique<PPxsection>(G4String(PROJECT_DATA_DIR) + "/ppPhaseShift.dat", fThetaMin);
+    if (!fxs) fxs = std::make_unique<PPxsection>(G4String(PROJECT_DATA_DIR) + "/ppPWA93_dsg.dat", fThetaMin);
     if (!fParticleChange) fParticleChange = GetParticleChangeForGamma();
 }
 

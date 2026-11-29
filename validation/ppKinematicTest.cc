@@ -21,8 +21,6 @@ int main ()
     Check("sqrt(E_CM_sq) [MeV]", std::sqrt(ppKin::E_CM_sq(E)), 1879.542, 1e-6);
     Check("p_lab c [MeV]", ppKin::Plab(E), 106.279, 1e-5);
     Check("P_CM c [MeV]", ppKin::P_CM(E), 53.0548, 1e-5);
-    Check("Wave_k [1/fm]", ppKin::Wave_k(E) * fermi, 0.2689, 2e-4);
-    Check("Sommerfeld", ppKin::Sommerfeld(E), 0.06484, 2e-4);
     Check("gamma_cm", ppKin::Gamma_CM(E), 1.001597, 1e-6);
     Check("beta_cm", ppKin::Beta_CM(E), 0.05646, 1e-3);
 

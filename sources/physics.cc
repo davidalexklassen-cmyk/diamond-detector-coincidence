@@ -18,5 +18,5 @@ void PhysicsList::ConstructProcess()
     for (size_t i = 0; i < procs->size(); ++i)
     if (auto* cs = dynamic_cast<G4CoulombScattering*>((*procs)[i]))
     cs->SetEmModel(new RemoveHydrogenCoulomb);
-    G4Proton::Proton()->GetProcessManager()->AddDiscreteProcess(new PPelasticProcess(0.25*deg));
+    G4Proton::Proton()->GetProcessManager()->AddDiscreteProcess(new PPelasticProcess(5.*deg));
 }

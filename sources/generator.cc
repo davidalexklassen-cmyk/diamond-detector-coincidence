@@ -3,7 +3,7 @@
 PrimaryGenerator::PrimaryGenerator()
 {
     fParticleGun = new G4ParticleGun();
-    fpp = std::make_unique<PPxsection>(G4String(PROJECT_DATA_DIR) + "/ppPhaseShift.dat", 0.25 * deg);
+    fpp = std::make_unique<PPxsection>(G4String(PROJECT_DATA_DIR) + "/ppPWA93_dsg.dat", 5. * deg);
 }
 
 PrimaryGenerator::~PrimaryGenerator()

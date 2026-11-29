@@ -46,9 +46,9 @@ int main(int argc, char** argv)
     runManager->SetUserInitialization(new PhysicsList());
     runManager->SetUserInitialization(new ActionInitialization());
     runManager->Initialize();
-    runManager->BeamOn(std::stod(argv[4]));
+    //runManager->BeamOn(std::stod(argv[4]));
 
-    /*
+    
     G4UIExecutive* ui = new G4UIExecutive(argc, argv);
     G4VisManager* visManager = new G4VisExecutive();
     visManager->Initialize();
@@ -63,7 +63,7 @@ int main(int argc, char** argv)
     UImanager->ApplyCommand("/vis/scene/endOfEventAction accumulate");
     
     ui->SessionStart();
-    */
+    
     delete runManager;
     return 0;
 }

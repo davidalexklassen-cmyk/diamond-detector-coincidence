@@ -14,11 +14,9 @@ namespace ppKin
 {
     double Plab(double E_kin_lab);
     double P_CM(double E_kin_lab);
-    double Wave_k(double E_kin_lab);
     double E_CM_sq(double E_kin_lab);
     double Beta_CM(double E_kin_lab);
     double Gamma_CM(double E_kin_lab);
-    double Sommerfeld(double E_kin_lab);
 
     struct FinalState
     {
