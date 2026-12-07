@@ -73,7 +73,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     pcbMat->AddElement(nist->FindOrBuildElement("N"), 0.01310);
 
 
-    G4Box* solidHole = new G4Box("solidHole", hactive_diamond_detector_width, hactive_diamond_detector_length, hactive_diamond_detector_thickness);
+    G4Box* solidHole = new G4Box("solidHole", hactive_diamond_detector_width, hactive_diamond_detector_length, pcb_hthickness * 1.1);
     G4VSolid* solidPCB = new G4Box("solidPCB", pcb_hwidth, pcb_hlength, pcb_hthickness);
 
         /*

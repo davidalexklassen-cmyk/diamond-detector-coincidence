@@ -46,24 +46,22 @@ int main(int argc, char** argv)
     runManager->SetUserInitialization(new PhysicsList());
     runManager->SetUserInitialization(new ActionInitialization());
     runManager->Initialize();
-    //runManager->BeamOn(std::stod(argv[4]));
+    runManager->BeamOn(std::stod(argv[4]));
 
-    
+    /*
     G4UIExecutive* ui = new G4UIExecutive(argc, argv);
     G4VisManager* visManager = new G4VisExecutive();
     visManager->Initialize();
-
     G4UImanager* UImanager = G4UImanager::GetUIpointer();
-
     UImanager->ApplyCommand("/vis/open OGL");
     UImanager->ApplyCommand("/vis/viewer/set/viewpointVector 1 1 1");
     UImanager->ApplyCommand("/vis/drawVolume");
     UImanager->ApplyCommand("/vis/viewer/set/autoRefresh true");
     UImanager->ApplyCommand("/vis/scene/add/trajectories smooth");
     UImanager->ApplyCommand("/vis/scene/endOfEventAction accumulate");
-    
     ui->SessionStart();
-    
+    */
+
     delete runManager;
     return 0;
 }
