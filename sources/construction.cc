@@ -24,6 +24,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     double hactive_diamond_detector_length = 0.5 * cfg::active_diamond_detector_length;
     double hactive_diamond_detector_thickness = 0.5 * cfg::active_diamond_detector_thickness;
 
+
     G4NistManager* nist = G4NistManager::Instance();
     
     G4Material* worldMat = nist->FindOrBuildMaterial("G4_Galactic");
@@ -31,8 +32,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     G4LogicalVolume* logicWorld = new G4LogicalVolume(solidWorld, worldMat, "logicWorld");
     G4VPhysicalVolume* physWorld = new G4PVPlacement(0, G4ThreeVector(0., 0., 0.), logicWorld, "physWorld", 0, false, 0, true);
 
-    G4Box* solidArray = new G4Box("solidArray", pcb_hlength, pcb_hwidth, pcb_hthickness);
-    G4LogicalVolume* logicArray = new G4LogicalVolume(solidArray, worldMat, "logicArray");
+    G4Box* solidLayer = new G4Box("solidLayer", pcb_hwidth, pcb_hlength, pcb_hthickness);
+    G4LogicalVolume* logicLayer = new G4LogicalVolume(solidLayer, worldMat, "logicLayer");
 
     G4Material* detectorMat = new G4Material("sc_diamond", 6., 12.01*g/mole, 3.515*g/cm3);
     G4Box* solidDetector = new G4Box("solidDetector", hactive_diamond_detector_width, hactive_diamond_detector_length,hactive_diamond_detector_thickness);
@@ -73,11 +74,11 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
 
     G4Box* solidHole = new G4Box("solidHole", hactive_diamond_detector_width, hactive_diamond_detector_length, hactive_diamond_detector_thickness);
-    G4VSolid* solidPCB = new G4Box("solidPCB", pcb_hlength, pcb_hwidth, pcb_hthickness);
+    G4VSolid* solidPCB = new G4Box("solidPCB", pcb_hwidth, pcb_hlength, pcb_hthickness);
 
-        /*Detector builds up ->
-        0 1 2 3 4
-        5 6 7 8 9
+        /*
+                              01 11 21 31 41
+        Detector builds up -> 00 10 20 30 40
         */
 
     if (cfg::pcb_3x3 == false)
@@ -93,17 +94,18 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
         }
 
         G4LogicalVolume* logicPCB = new G4LogicalVolume(solidPCB, pcbMat, "logicPCB");
-        new G4PVPlacement(nullptr, G4ThreeVector(0.,0.,0.), logicPCB, "physPCB", logicArray, false, 0, true);
+        new G4PVPlacement(nullptr, G4ThreeVector(0.,0.,0.), logicPCB, "physPCB", logicLayer, false, 0, true);
 
         for (int ix = 0; ix <5; ix++)
         {
             for(int jx = 0; jx <5; jx++)
             {
-                new G4PVPlacement(0, G4ThreeVector((jx - 2) * dod_distance_x, (ix - 2) * dod_distance_y, 0.), logicDetector, "solidDetector", logicArray, false, ix * 5 + jx, true);
+                new G4PVPlacement(0, G4ThreeVector((jx - 2) * dod_distance_x, (ix - 2) * dod_distance_y, 0.), logicDetector, "solidDetector", logicLayer, false, jx * 10 + ix, true);
             }
         }
     }
-    else if (cfg::pcb_3x3 == true)
+
+    else
     {
         double dod_distance_x = 6.1 * mm; //detector on detector distance centre to centre
         double dod_distance_y = 6.1 * mm;
@@ -116,13 +118,13 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
         }
 
         G4LogicalVolume* logicPCB = new G4LogicalVolume(solidPCB, pcbMat, "logicPCB");
-        new G4PVPlacement(nullptr, G4ThreeVector(0.,0.,0.), logicPCB, "physPCB", logicArray, false, 0, true);
+        new G4PVPlacement(nullptr, G4ThreeVector(0.,0.,0.), logicPCB, "physPCB", logicLayer, false, 0, true);
 
         for (int ix = 0; ix <3; ix++)
         {
             for(int jx = 0; jx <3; jx++)
             {
-                new G4PVPlacement(0, G4ThreeVector((1 - jx) * dod_distance_x, (ix - 1) * dod_distance_y, 0.), logicDetector, "solidDetector", logicArray, false, ix*3 + jx, true);
+                new G4PVPlacement(0, G4ThreeVector((jx - 1) * dod_distance_x, (ix - 1) * dod_distance_y, 0.), logicDetector, "solidDetector", logicLayer, false, jx * 10 + ix, true);
             }
         }
     };
@@ -136,7 +138,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
         for (int layer = 0; layer < cfg::layer_n_stacked; ++layer)
         {
             const G4double r = cfg::ArmRadius(k) + layer * cfg::layer_spacing;
-            new G4PVPlacement(rot, G4ThreeVector(r * std::sin(a), 0., -r * std::cos(a)), logicArray, "physArray", logicWorld, false, 1 + k + 2 * layer, true);
+            new G4PVPlacement(rot, G4ThreeVector(r * std::sin(a), cfg::detector_height_offset, -r * std::cos(a)), logicLayer, "physLayer", logicWorld, false, 1 + k + 2*layer, true);
         }
     }
     return physWorld;

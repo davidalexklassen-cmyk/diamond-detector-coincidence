@@ -8,7 +8,7 @@ RunAction::RunAction()
     man->SetNtupleMerging(true); 
     man->CreateNtuple("DetectorData","Detector Hits");
     man->CreateNtupleIColumn("EventID");
-    man->CreateNtupleIColumn("Array");
+    man->CreateNtupleIColumn("Layer");
     man->CreateNtupleIColumn("Detector");
     man->CreateNtupleDColumn("Edep");
     man->CreateNtupleDColumn("Weight");

@@ -29,3 +29,6 @@ add_custom_target(sc_cvd_coincidence DEPENDS sim)
 
 add_executable(ppKinematicTest ${PROJECT_SOURCE_DIR}/validation/ppKinematicTest.cc ${PROJECT_SOURCE_DIR}/sources/ppkinematics.cc)
 target_link_libraries(ppKinematicTest ${Geant4_LIBRARIES})
+
+add_executable(ppTableCheck ${PROJECT_SOURCE_DIR}/validation/ppTableCheck.cc ${PROJECT_SOURCE_DIR}/sources/ppxsection.cc ${PROJECT_SOURCE_DIR}/sources/ppkinematics.cc)
+target_link_libraries(ppTableCheck ${Geant4_LIBRARIES})

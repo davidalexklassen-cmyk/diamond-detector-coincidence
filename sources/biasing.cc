@@ -25,11 +25,11 @@ Scattered ForceScattering(G4double E, const PPxsection& pp)
 
     const G4int k = G4UniformRand() < 0.5 ? 0:1;
     const G4double ak = cfg::ArmAngle(k);
-    const G4double labLo = std::max(std::abs(ak) - cfg::biasDTheta[k], 0.);
-    const G4double labHi = std::min(std::abs(ak) + cfg::biasDTheta[k], pi);
-    const G4double dphi = (2. * G4UniformRand() - 1.) * cfg::biasDPhi[k];
+    const G4double labLo = std::max(std::abs(ak) - cfg::biasDTheta(k), 0.);
+    const G4double labHi = std::min(std::abs(ak) + cfg::biasDTheta(k), pi);
+    const G4double dphi = (2. * G4UniformRand() - 1.) * cfg::biasDPhi(k);
     const G4double phi = (ak > 0. ? 0.:pi) + dphi;
-    const G4double dOmegaPhi = 4. * cfg::biasDPhi[k];
+    const G4double dOmegaPhi = 4. * cfg::biasDPhi(k);
 
     if(G4lrint(Z) == 1)
     {
@@ -51,10 +51,11 @@ Scattered ForceScattering(G4double E, const PPxsection& pp)
         s.E2 = f.E2;
 
         const G4double ao = std::abs(cfg::ArmAngle(1-k));
-        const G4double cHi0 = std::cos(2. * std::atan(g* std::tan(std::min(std::max(ao - cfg::biasDTheta[1-k], 0.), 89.9*deg))));
-        const G4double cLo0 = std::cos(2. * std::atan(g* std::tan(std::min(std::min(ao + cfg::biasDTheta[1-k], pi), 89.9*deg))));
-        const G4bool in0 = -c >= cLo0 && -c <= cHi0 && std::abs(dphi) <= cfg::biasDPhi[1-k];
-        const G4double inv = 1. / ((cHi - cLo) * cfg::biasDPhi[k]) + (in0 ? 1. / ((cHi0 - cLo0) * cfg::biasDPhi[1-k]) : 0.);
+        const G4double cHi0 = std::cos(2. * std::atan(g* std::tan(std::min(std::max(ao - cfg::biasDTheta(1-k), 0.), 89.9*deg))));
+        const G4double cLo0 = std::cos(2. * std::atan(g* std::tan(std::min(std::min(ao + cfg::biasDTheta(1-k), pi), 89.9*deg))));
+        const G4bool in0 = -c >= cLo0 && -c <= cHi0 && std::abs(dphi) <= cfg::biasDPhi(1-k);
+        const G4double inv = 1. / ((cHi - cLo) * cfg::biasDPhi(k)) + (in0 ? 1. / ((cHi0 - cLo0) * cfg::biasDPhi(1-k)) : 0.);
+
         s.weight = nt * pp.Diffxs_CM(E, std::acos(c)) * 4. / inv;
         rPreprocess = {1, std::acos(c), E};
     }
